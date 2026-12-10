@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Caja Clara",
+  "short_name": "Caja Clara",
+  "description": "Tus comprobantes en orden.",
+  "lang": "es-PE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "related_applications": [
+    {"platform": "webapp", "url": "./manifest.webmanifest", "id": "https://www.notiseguros.com/"}
+  ],
+  "background_color": "#0d382d",
+  "theme_color": "#079768",
+  "icons": [
+    {"src": "./assets/{{release}}/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/{{release}}/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
