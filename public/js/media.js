@@ -13,14 +13,14 @@ export async function imageToJpeg(source) {
     if (!width || !height) throw new Error('Espera a que se active la cámara.');
     const ratio = Math.min(1, 1500 / Math.max(width, height));
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    canvas.width = Math.max(1, Math.round(width * ratio));
+    canvas.height = Math.max(1, Math.round(height * ratio));
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     let result = canvas.toDataURL('image/jpeg', .85).split(',')[1];
-    if (result.length > 2_000_000) result = canvas.toDataURL('image/jpeg', .65).split(',')[1];
+    if (result?.length > 2_000_000) result = canvas.toDataURL('image/jpeg', .65).split(',')[1];
     if (!result || result.length > 2_000_000) throw new Error('La imagen es demasiado grande.');
     return result;
   } finally {

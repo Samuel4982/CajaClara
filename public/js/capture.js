@@ -4,7 +4,10 @@ import { demoReceiptPhoto, imageToJpeg, openShutterAudio, playShutter } from './
 import { availableDemoReceipts, demoIsUsed, state } from './state.js';
 
 export function createCaptureController(app, go, toast) {
+  let photoRequest = 0;
+
   function stopCamera() {
+    photoRequest += 1;
     state.stream?.getTracks().forEach((track) => track.stop());
     state.stream = null;
   }
@@ -85,31 +88,38 @@ export function createCaptureController(app, go, toast) {
   }
 
   async function pickPhoto(source) {
-    const view = state.screen;
+    const request = ++photoRequest;
+    const viewfinder = app.querySelector('.viewfinder');
+    if (!viewfinder || viewfinder.classList.contains('demo-capturing')) return;
+    const captured = new Date();
+    let photo;
     try {
-      const photo = await imageToJpeg(source);
-      if (state.screen !== view || app.querySelector('.viewfinder')?.classList.contains('demo-capturing')) return;
-      const draft = openReceiptDraft(photo);
-      if (state.offline) return;
-      const feedback = document.querySelector('#ocr-feedback');
-      feedback.hidden = false;
-      feedback.textContent = 'Leyendo la foto… Puedes completar los datos mientras tanto.';
-      try {
-        const suggestion = await api('ocr', { photo });
-        if (state.draft !== draft || state.screen !== 'classify') return;
-        const form = document.querySelector('form[data-form="receipt"]');
-        for (const key of ['provider', 'number', 'total']) {
-          if (suggestion[key] && !form.elements[key].value && document.activeElement !== form.elements[key]) {
-            form.elements[key].value = suggestion[key];
-          }
-        }
-        feedback.textContent = Object.values(suggestion).some(Boolean) ?
-          'Revisa los datos sugeridos antes de guardar.' : 'Completa los datos que aparecen en el comprobante.';
-      } catch {
-        if (feedback.isConnected) feedback.textContent = 'Puedes completar los datos de la foto manualmente.';
-      }
+      photo = await imageToJpeg(source);
     } catch (error) {
-      toast(error.message === 'The source image could not be decoded.' ? 'No se pudo abrir la imagen. Prueba con otra foto.' : error.message);
+      if (request === photoRequest && viewfinder.isConnected) {
+        toast(error instanceof DOMException ? 'No se pudo abrir la imagen. Prueba con otra foto.' : error.message);
+      }
+      return;
+    }
+    if (request !== photoRequest || !viewfinder.isConnected) return;
+    const draft = openReceiptDraft(photo, captured);
+    if (state.offline) return;
+    const feedback = document.querySelector('#ocr-feedback');
+    feedback.hidden = false;
+    feedback.textContent = 'Leyendo la foto… Puedes completar los datos mientras tanto.';
+    try {
+      const suggestion = await api('ocr', { photo });
+      if (state.draft !== draft || state.screen !== 'classify') return;
+      const form = document.querySelector('form[data-form="receipt"]');
+      for (const key of ['provider', 'number', 'total']) {
+        if (suggestion[key] && !form.elements[key].value && document.activeElement !== form.elements[key]) {
+          form.elements[key].value = suggestion[key];
+        }
+      }
+      feedback.textContent = Object.values(suggestion).some(Boolean) ?
+        'Revisa los datos sugeridos antes de guardar.' : 'Completa los datos que aparecen en el comprobante.';
+    } catch {
+      if (feedback.isConnected) feedback.textContent = 'Puedes completar los datos de la foto manualmente.';
     }
   }
 

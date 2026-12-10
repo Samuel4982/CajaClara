@@ -43,8 +43,10 @@ export async function api(path, data) {
 
 
 export async function loadQueue() {
+  const user = state.user;
+  if (!user) return;
   const saved = await local('queue', 'readonly', (store) => store.getAll()).catch(() => []);
-  state.queue = saved.filter((item) => item.owner === state.user?.id);
+  if (state.user === user) state.queue = saved.filter((item) => item.owner === user.id);
 }
 
 export async function startAccount(user) {
@@ -58,16 +60,17 @@ export async function startAccount(user) {
 }
 
 export async function refresh() {
-  if (!state.user || state.offline) return;
-  const id = state.user.id;
+  const user = state.user;
+  if (!user || !navigator.onLine) return;
   const data = await api('dashboard');
-  if (state.user?.id !== id) return;
+  if (state.user !== user) return;
+  state.offline = !navigator.onLine;
   state.records = data.records;
   state.clients = data.clients || [];
   state.usedDemoReceipts = new Set(data.used_demo_receipts || []);
-  if (state.user.role !== 'accountant') {
+  if (user.role !== 'accountant') {
     await local('account', 'readwrite', (store) => store.put({
-      user: state.user, records: state.records, usedDemoReceipts: [...state.usedDemoReceipts], saved: Date.now()
+      user, records: state.records, usedDemoReceipts: [...state.usedDemoReceipts], saved: Date.now()
     }, 'active')).catch(() => {});
   }
 }

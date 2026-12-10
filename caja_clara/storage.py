@@ -98,7 +98,8 @@ def provision():
     with db() as conn:
         conn.executemany("INSERT OR IGNORE INTO businesses VALUES (?,?)", businesses)
         for phone, name, role, business in samples:
-            if conn.execute("SELECT 1 FROM users WHERE phone=?", (phone,)).fetchone():
+            if conn.execute("SELECT 1 FROM users WHERE phone=? OR (name=? AND role=? AND business IS ?)",
+                            (phone, name, role, business)).fetchone():
                 continue
             code = f"{secrets.randbelow(10**10):010d}"
             salt = secrets.token_hex(16)

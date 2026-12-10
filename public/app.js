@@ -44,13 +44,17 @@ function refreshView() {
 
 
 async function sync({ report = false } = {}) {
-  if (state.syncing || !state.user || state.offline) return;
+  const user = state.user;
+  if (state.syncing || !user || !navigator.onLine) return;
   state.syncing = true;
   let removed = 0;
   let duplicates = 0;
   try {
+    if (state.offline) await refresh();
+    if (state.user !== user || state.offline) return;
+    await loadQueue();
     for (const item of state.queue) {
-      if (state.user?.id !== item.owner) break;
+      if (state.user !== user || state.offline) return;
       const { owner, created, code, issued, ...body } = item;
       try {
         await api('receipts', { ...body, captured_at: body.captured_at || created });
@@ -60,13 +64,17 @@ async function sync({ report = false } = {}) {
         else throw error;
       }
       await local('queue', 'readwrite', (store) => store.delete(item.id));
+      if (state.user !== user) return;
       state.queue = state.queue.filter((candidate) => candidate.id !== item.id);
     }
+    if (state.user !== user || state.offline) return;
     await refresh();
+    if (state.user !== user || state.offline) return;
     if (duplicates) toast('Las boletas de prueba que ya estaban guardadas se quitaron de la cola.');
     else if (removed) toast('Se retiraron de la cola los comprobantes anteriores al reinicio o eliminados.');
     else if (report) toast('Comprobantes sincronizados.');
   } catch (error) {
+    if (state.user !== user) return;
     if (error.status === 401) toast('Vuelve a ingresar para sincronizar tus comprobantes.');
     else if (report || error.status) toast(error.message);
   } finally {
@@ -154,7 +162,7 @@ async function action(name) {
   }
   if (name === 'sync' || name === 'refresh') {
     if (dialog.open) dialog.close();
-    if (state.offline) return toast('Conéctate para actualizar.');
+    if (!navigator.onLine) return toast('Conéctate para actualizar.');
     return sync({ report: true });
   }
   if (name === 'gallery') return document.querySelector('#gallery').click();
@@ -185,7 +193,8 @@ async function action(name) {
       <p class="error" role="alert" hidden></p><button class="btn full">Confirmar envío</button></form>`);
   }
   if (name === 'logout') {
-    if (state.offline) return toast('Conéctate para cerrar la sesión.');
+    if (!navigator.onLine) return toast('Conéctate para cerrar la sesión.');
+    await loadQueue();
     if (state.queue.length) return toast('Sincroniza tus comprobantes antes de cerrar sesión.');
     try {
       await api('logout', {});
@@ -348,6 +357,8 @@ document.addEventListener('submit', async (event) => {
   const which = form.dataset.form;
   if (!which) return;
   event.preventDefault();
+  if (form.getAttribute('aria-busy') === 'true') return;
+  form.setAttribute('aria-busy', 'true');
   const values = Object.fromEntries(new FormData(form));
   const buttons = [...form.querySelectorAll('button')];
   const errorText = form.querySelector('.error');
@@ -393,6 +404,7 @@ document.addEventListener('submit', async (event) => {
       'No hay conexión con Caja Clara. Intenta otra vez.' : error.message;
     errorText.hidden = false;
   } finally {
+    form.removeAttribute('aria-busy');
     buttons.forEach((button) => { button.disabled = false; });
   }
 });
