@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Mis clientes (revisado)</title>
+</head>
+<body>
+  <!-- PANTALLA 7 · VISTA DE LA CONTADORA
+       En celular se ve solo la sección "mobile-dashboard" (HU-09).
+       En escritorio (media query de 58rem) se ven la barra lateral y la tabla (HU-10). -->
+  <div class="app desk">
+
+    <!-- ===== CELULAR: quién envió y quién no ===== -->
+    <section class="mobile-dashboard">
+      <header class="top">
+        <h1>Mis clientes</h1>
+        <a class="icon-button" href="index.html" aria-label="Cerrar sesión">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </a>
+      </header>
+      <div class="content stack">
+        <label class="field">Mes
+          <input type="month" value="2026-12">
+        </label>
+        <div class="box total-box">
+          <small>Acumulado de diciembre de 2026</small>
+          <strong class="money">S/ 637.00</strong>
+          <small>3 clientes</small>
+        </div>
+        <label class="field">Buscar cliente
+          <input type="search" placeholder="Nombre del negocio">
+        </label>
+        <ul class="list">
+          <li><div class="entry">
+            <span class="tile round">B</span>
+            <span class="entry-copy"><strong>Bodega Mendoza</strong><small>4 comprobantes</small><span class="pill warn">Por revisar</span></span>
+          </div></li>
+          <li><div class="entry">
+            <span class="tile round">M</span>
+            <span class="entry-copy"><strong>Minimarket Ramos</strong><small>5 comprobantes</small><span class="pill">Completo</span></span>
+          </div></li>
+          <li><div class="entry">
+            <span class="tile round">B</span>
+            <span class="entry-copy"><strong>Bodega Chávez</strong><small>Sin envío este mes</small><span class="pill bad">No ha enviado</span></span>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ESCRITORIO: barra lateral con los clientes ===== -->
+    <aside class="desk-sidebar">
+      <h1>Caja Clara</h1>
+      <h2>Mis clientes</h2>
+      <ul class="list">
+        <li><div class="entry actual">
+          <span class="tile round">B</span>
+          <span class="entry-copy"><strong>Bodega Mendoza</strong><small>4 comprobantes</small><span class="pill warn">Por revisar</span></span>
+        </div></li>
+        <li><div class="entry">
+          <span class="tile round">M</span>
+          <span class="entry-copy"><strong>Minimarket Ramos</strong><small>5 comprobantes</small><span class="pill">Completo</span></span>
+        </div></li>
+        <li><div class="entry">
+          <span class="tile round">B</span>
+          <span class="entry-copy"><strong>Bodega Chávez</strong><small>Sin envío este mes</small><span class="pill bad">No ha enviado</span></span>
+        </div></li>
+      </ul>
+      <a class="btn outline" href="index.html">Cerrar sesión</a>
+    </aside>
+
+    <!-- ===== ESCRITORIO: tabla de comprobantes del cliente elegido ===== -->
+    <main class="desk-main stack">
+      <div class="section-head">
+        <div class="stack">
+          <h1>Bodega Mendoza</h1>
+          <small>Diciembre de 2026 · 4 comprobantes · 2 observados</small>
+        </div>
+        <button class="btn" disabled>Exportar para declarar</button>
+      </div>
+
+      <label class="field">Mes
+        <input type="month" value="2026-12">
+      </label>
+
+      <p class="banner">Observación enviada al comerciante. Un comprobante quedó aprobado.</p>
+
+      <div class="table-wrap">
+        <table class="desk-table">
+          <thead>
+            <tr><th>Comprobante</th><th>Proveedor</th><th>Monto</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>F002-01187</strong></td>
+              <td>Distribuidora Norte</td>
+              <td class="money">S/ 86.90</td>
+              <td><span class="pill bad">Observado</span><small class="nota">Falta el RUC del proveedor.</small></td>
+              <td><small>Esperando corrección</small></td>
+            </tr>
+            <tr>
+              <td><strong>B001-000095</strong></td>
+              <td>Abarrotes Central</td>
+              <td class="money">S/ 31.20</td>
+              <td><span class="pill good">Aprobado</span></td>
+              <td><small>Revisado</small></td>
+            </tr>
+            <tr>
+              <td><strong>B003-00412</strong></td>
+              <td>Mercado San Miguel</td>
+              <td class="money">S/ 42.00</td>
+              <td><span class="pill good">Aprobado</span></td>
+              <td><small>Revisado</small></td>
+            </tr>
+            <tr>
+              <td><strong>F001-00219</strong></td>
+              <td>Comercial Las Palmas</td>
+              <td class="money">S/ 64.30</td>
+              <td><span class="pill bad">Observado</span><small class="nota">La foto salió cortada y no se ve el total.</small></td>
+              <td><small>Esperando corrección</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <small class="app-watermark">GRUPO 06</small>
+</body>
+</html>

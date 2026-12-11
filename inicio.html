@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Inicio</title>
+</head>
+<body>
+  <!-- PANTALLA 2 · INICIO: resumen del mes y una sola acción principal -->
+  <div class="app">
+    <header class="top">
+      <h1>Diciembre de 2026</h1>
+      <a class="icon-button" href="index.html" aria-label="Cerrar sesión">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      </a>
+    </header>
+
+    <main class="content stack">
+      <p class="banner bad">Tienes un comprobante observado.</p>
+      <p class="banner">Se acerca el cierre del mes. Revisa tus comprobantes pendientes.</p>
+
+      <section class="metrics" aria-label="Resumen del mes">
+        <div class="box metric"><small>Registrados</small><strong class="money">7</strong></div>
+        <div class="box metric"><small>Pendientes</small><strong class="money alert-number">4</strong></div>
+      </section>
+
+      <a class="btn capture-btn full" href="captura.html">
+        <span class="plus"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <strong>Registrar comprobante</strong>
+      </a>
+
+      <section class="stack">
+        <div class="section-head">
+          <h2>Últimos registrados</h2>
+          <a class="link-btn" href="listado.html">Ver todos</a>
+        </div>
+        <ul class="list">
+          <li><a class="entry" href="listado.html">
+            <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+            <span class="entry-copy"><strong>F001-00234</strong><small>Distrib. Rosita</small></span>
+            <strong class="money">S/ 128.40</strong>
+          </a></li>
+          <li><a class="entry" href="listado.html">
+            <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+            <span class="entry-copy"><strong>B001-000101</strong><small>Abarrotes Central</small></span>
+            <strong class="money">S/ 18.50</strong>
+          </a></li>
+          <li><a class="entry" href="listado.html">
+            <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+            <span class="entry-copy"><strong>B001-000087</strong><small>Abarrotes La Esquina</small></span>
+            <strong class="money">S/ 25.00</strong>
+          </a></li>
+          <li><a class="entry" href="listado.html">
+            <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+            <span class="entry-copy"><strong>F002-01187</strong><small>Distribuidora Norte</small></span>
+            <strong class="money">S/ 86.90</strong>
+          </a></li>
+        </ul>
+      </section>
+
+      <a class="btn outline full" href="listado.html">Enviar a mi contador</a>
+    </main>
+  </div>
+  <small class="app-watermark">GRUPO 06</small>
+</body>
+</html>

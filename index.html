@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Registra tus comprobantes y envíalos al estudio contable.">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Ingreso</title>
+</head>
+<body>
+  <!-- PANTALLA 1 · INGRESO: celular y código de acceso -->
+  <div class="app login-layout">
+
+    <header class="login-brand">
+      <div class="login-wordmark">
+        <span class="login-mark">
+          <svg class="login-symbol" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#164c38" d="M5 17.5 24 8l19 9.5V34l-19 9.5L5 34Z"/>
+            <path fill="#2a7957" d="M24 27l19-9.5V34l-19 9.5Z"/>
+            <path fill="#9ed0a9" d="M5 17.5 24 8l19 9.5L24 27Z"/>
+            <path fill="#184733" d="m13 17.5 11-5.5 11 5.5L24 23Z"/>
+            <path fill="#f6fff7" d="M18 7a2 2 0 0 1 2-2h9l3 3v11l-8 4-6-3Z"/>
+            <path fill="none" stroke="#2b7255" stroke-width="1.7" stroke-linecap="round" d="M21.5 11h7m-7 4h7"/>
+          </svg>
+        </span>
+        <span>Caja Clara</span>
+      </div>
+      <div class="login-art">
+        <img src="imagenes/login-mascot.webp" alt="Mascota de Caja Clara: una boleta con mandil verde que saluda con un celular en la mano">
+      </div>
+      <div class="login-caption">
+        <p>Tus comprobantes en orden</p>
+        <small>Registra las compras de tu bodega y envíalas a tu contador.</small>
+      </div>
+    </header>
+
+    <main class="login">
+      <div class="login-content">
+        <div class="login-intro">
+          <h1>Ingresa a tu cuenta</h1>
+          <p>Usa tu celular y tu código de acceso.</p>
+        </div>
+
+        <form class="stack" id="ingreso" action="inicio.html">
+          <div class="login-field">
+            <label for="celular">Número de celular</label>
+            <div class="login-input">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+              <input id="celular" type="tel" inputmode="numeric" maxlength="9" placeholder="Tu número"
+                     required pattern="9[0-9]{8}" title="Escribe 9 dígitos empezando con 9.">
+            </div>
+          </div>
+
+          <div class="login-field">
+            <label for="codigo">Código de acceso</label>
+            <div class="login-input">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+              <input id="codigo" type="password" inputmode="numeric" maxlength="10" placeholder="Código de 10 dígitos"
+                     required pattern="[0-9]{10}" title="Escribe los 10 dígitos de tu código.">
+            </div>
+          </div>
+
+          <details class="login-help">
+            <summary>¿Necesitas tu código?</summary>
+            Pídeselo a tu contadora del estudio Katerstein S.A.C.
+          </details>
+
+          <button class="btn full login-submit">Iniciar sesión</button>
+        </form>
+
+        <a class="btn outline full login-install" href="clientes.html">Entrar como contadora</a>
+      </div>
+      <small class="login-watermark">GRUPO 06</small>
+    </main>
+  </div>
+</body>
+</html>
