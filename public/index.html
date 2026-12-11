@@ -63,7 +63,10 @@
             <div class="login-input has-toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
               <input id="login-code" name="code" type="password" inputmode="numeric"
                 autocomplete="current-password" pattern="[0-9]{10}" maxlength="10" placeholder="Código de 10 dígitos" required>
-              <button type="button" class="login-reveal" data-action="reveal-code" aria-label="Mostrar código de acceso"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+              <button type="button" class="login-reveal" data-action="reveal-code" aria-label="Mostrar código de acceso">
+                <svg class="icon eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                <svg class="icon eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10 6.3c.6-.2 1.3-.3 2-.3 6 0 10 6 10 6a16 16 0 0 1-3.2 3.4m-2.9 1.8c-1.2.5-2.5.8-3.9.8-6 0-10-6-10-6a16 16 0 0 1 4.7-4.4m3.6 2.7a2.5 2.5 0 0 0 3.5 3.5"/></svg>
+              </button>
             </div>
           </div>
           <button type="button" class="link-btn login-help" data-action="access-help">¿Necesitas tu código?</button>
@@ -211,7 +214,67 @@
     </section>
   </template>
 
+  <template id="header-template">
+    <header class="top">
+      <button class="icon-button" data-go="" aria-label="Volver" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <h1></h1>
+      <button class="icon-button" data-action="menu" aria-label="Opciones">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      </button>
+    </header>
+  </template>
+
+  <template id="install-help-template">
+    <div class="stack">
+      <p><strong>Android.</strong> En Chrome, abre el menú ⋮ y toca «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+      <p><strong>iPhone.</strong> En Safari, toca Compartir y selecciona «Añadir a pantalla de inicio».</p>
+    </div>
+  </template>
+
+  <template id="access-help-template">
+    <p>Si necesitas un código o ya no lo tienes, pídeselo a la persona que administra las cuentas de Caja Clara.</p>
+  </template>
+
+  <template id="menu-template">
+    <div class="stack">
+      <p data-user-name></p>
+      <button class="btn outline full" data-action="install">Instalar Caja Clara</button>
+      <button class="btn outline full" data-action="refresh">Actualizar</button>
+      <button class="btn full" data-action="logout">Cerrar sesión</button>
+    </div>
+  </template>
+
+  <template id="send-template">
+    <form class="stack" data-form="send">
+      <p data-send-summary></p>
+      <ul class="list send-list" aria-label="Comprobantes incluidos"></ul>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn full">Confirmar envío</button>
+    </form>
+  </template>
+
+  <template id="observe-template">
+    <form class="stack" data-form="observe">
+      <label class="field">¿Qué debe corregir el comerciante?<textarea name="note" maxlength="400" required></textarea></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn">Enviar observación</button>
+    </form>
+  </template>
+
   <div id="notice" class="notice" role="status" hidden></div>
-  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="stack">
+      <div class="section-head">
+        <h2 id="dialog-title"></h2>
+        <button class="icon-button" data-action="close" aria-label="Cerrar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div id="dialog-content"></div>
+      <small class="dialog-watermark">GRUPO 06</small>
+    </div>
+  </dialog>
 </body>
 </html>

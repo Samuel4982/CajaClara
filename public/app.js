@@ -2,7 +2,7 @@ import { createCaptureController } from './js/capture.js';
 import { api, loadQueue, local, queueReceipt, refresh, startAccount } from './js/data.js';
 import { currency, escape, groupLabel, icon, periodLabel, proposedCode, receiptName, registrationTime } from './js/format.js';
 import { monthRecords, opensAsApp, release, renewRandomDemoReceipts, state } from './js/state.js';
-import { clientEntry, itemPill, reviewButtons, views } from './js/views.js';
+import { clientEntry, copyTemplate, itemPill, reviewButtons, views } from './js/views.js';
 
 
 const app = document.querySelector('#app');
@@ -90,9 +90,10 @@ async function sync({ report = false } = {}) {
 }
 
 function showDialog(title, content) {
-  dialog.innerHTML = `<div class="stack"><div class="section-head"><h2 id="dialog-title">${escape(title)}</h2>
-    <button class="icon-button" data-action="close" aria-label="Cerrar">${icon('close')}</button></div>${content}
-    <small class="dialog-watermark">${groupLabel}</small></div>`;
+  dialog.querySelector('h2').textContent = title;
+  const body = dialog.querySelector('#dialog-content');
+  if (typeof content === 'string') body.innerHTML = content;
+  else body.replaceChildren(content);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -124,9 +125,7 @@ async function install() {
     await event.prompt();
     return;
   }
-  showDialog('Instalar Caja Clara', `<div class="stack">
-    <p><strong>Android.</strong> En Chrome, abre el menú ⋮ y toca «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
-    <p><strong>iPhone.</strong> En Safari, toca Compartir y selecciona «Añadir a pantalla de inicio».</p></div>`);
+  showDialog('Instalar Caja Clara', copyTemplate('install-help'));
 }
 
 function hideInstallOption() {
@@ -144,26 +143,23 @@ async function checkInstallation() {
 }
 
 function menu() {
-  showDialog('Opciones', `<div class="stack">
-    <p>${escape(state.user.name)}</p>
-    <button class="btn outline full" data-action="install" ${state.installed ? 'hidden' : ''}>Instalar Caja Clara</button>
-    <button class="btn outline full" data-action="refresh">Actualizar</button>
-    <button class="btn full" data-action="logout">Cerrar sesión</button></div>`);
+  const content = copyTemplate('menu');
+  content.querySelector('[data-user-name]').textContent = state.user.name;
+  content.querySelector('[data-action="install"]').hidden = state.installed;
+  showDialog('Opciones', content);
 }
 
 async function action(name) {
   if (name === 'close') return dialog.close();
   if (name === 'menu') return menu();
   if (name === 'install') return install();
-  if (name === 'access-help') return showDialog('Código de acceso',
-    '<p>Si necesitas un código o ya no lo tienes, pídeselo a la persona que administra las cuentas de Caja Clara.</p>');
+  if (name === 'access-help') return showDialog('Código de acceso', copyTemplate('access-help'));
   if (name === 'reveal-code') {
     const field = document.querySelector('#login-code');
     const button = app.querySelector('[data-action="reveal-code"]');
     const visible = field.type === 'password';
     field.type = visible ? 'text' : 'password';
     button.setAttribute('aria-label', visible ? 'Ocultar código de acceso' : 'Mostrar código de acceso');
-    button.innerHTML = icon(visible ? 'eyeOff' : 'eye');
     return;
   }
   if (name === 'sync' || name === 'refresh') {
@@ -189,14 +185,15 @@ async function action(name) {
       ? previous.id : crypto.randomUUID();
     state.sendPreview = { id, period: state.period, receipt_ids: receiptIds };
     const count = items.length;
-    showDialog('Enviar el mes a mi contador', `<form class="stack" data-form="send">
-      <p>${count === 1 ? 'Se enviará' : 'Se enviarán'} <strong>${count}</strong> ${count === 1 ? 'comprobante' : 'comprobantes'} de ${escape(periodLabel(state.period).toLowerCase())} a Katerstein S.A.C.</p>
-      <ul class="list send-list" aria-label="Comprobantes incluidos">${items.map((item) => `<li class="entry">
+    const content = copyTemplate('send');
+    const month = escape(periodLabel(state.period).toLowerCase());
+    content.querySelector('[data-send-summary]').innerHTML = `${count === 1 ? 'Se enviará' : 'Se enviarán'} <strong>${count}</strong> ${count === 1 ? 'comprobante' : 'comprobantes'} de ${month} a Katerstein S.A.C.`;
+    content.querySelector('ul').innerHTML = items.map((item) => `<li class="entry">
         <span class="tile">${icon('receipt')}</span><span class="entry-copy">
           <strong>${escape(receiptName(item))}</strong>
           ${item.number || item.code ? `<small>${escape(item.provider)}</small>` : ''}
-        </span><strong class="money">${currency(item.amount)}</strong></li>`).join('')}</ul>
-      <p class="error" role="alert" hidden></p><button class="btn full">Confirmar envío</button></form>`);
+        </span><strong class="money">${currency(item.amount)}</strong></li>`).join('');
+    showDialog('Enviar el mes a mi contador', content);
   }
   if (name === 'logout') {
     if (!navigator.onLine) return toast('Conéctate para cerrar la sesión.');
@@ -235,14 +232,14 @@ document.addEventListener('click', async (event) => {
     if (kind) {
       state.draft.kind = kind;
       for (const tab of app.querySelectorAll('[data-kind]')) {
-        const active = tab.dataset.kind === kind;
-        tab.classList.toggle('active', active);
-        tab.setAttribute('aria-pressed', active);
+        tab.setAttribute('aria-pressed', tab.dataset.kind === kind);
       }
     }
-    if (observe) return showDialog('Observar comprobante', `<form class="stack" data-form="observe" data-id="${observe}">
-      <label class="field">¿Qué debe corregir el comerciante?<textarea name="note" maxlength="400" required></textarea></label>
-      <p class="error" role="alert" hidden></p><button class="btn">Enviar observación</button></form>`);
+    if (observe) {
+      const content = copyTemplate('observe');
+      content.querySelector('form').dataset.id = observe;
+      return showDialog('Observar comprobante', content);
+    }
     if (approve) {
       button.disabled = true;
       try {

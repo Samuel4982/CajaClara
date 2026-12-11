@@ -8,14 +8,6 @@ const states = {
 };
 
 
-function header(title, back) {
-  return `<header class="top">
-    ${back ? `<button class="icon-button" data-go="${back}" aria-label="Volver">${icon('back')}</button>` : ''}
-    <h1>${escape(title)}</h1>
-    ${back ? '' : `<button class="icon-button" data-action="menu" aria-label="Opciones">${icon('more')}</button>`}
-  </header>`;
-}
-
 function offlineNote() {
   if (state.offline) return '<p class="banner">Sin señal. Puedes guardar fotos y sincronizarlas cuando vuelva la conexión.</p>';
   if (state.queue.length) return `<p class="banner">${state.queue.length} por sincronizar. <button class="link-btn" data-action="sync">Sincronizar ahora</button></p>`;
@@ -39,14 +31,20 @@ function entry(item, showStatus = true) {
   </button></li>`;
 }
 
-function copyTemplate(name) {
+export function copyTemplate(name) {
   return document.getElementById(name + '-template').content.cloneNode(true);
 }
 
 function addHeader(content, title, back) {
-  const heading = document.createElement('template');
-  heading.innerHTML = header(title, back);
-  content.prepend(heading.content);
+  const heading = copyTemplate('header');
+  heading.querySelector('h1').textContent = title;
+  if (back) {
+    const button = heading.querySelector('[data-go]');
+    button.dataset.go = back;
+    button.hidden = false;
+    heading.querySelector('[data-action="menu"]').hidden = true;
+  }
+  content.prepend(heading);
   return content;
 }
 
@@ -99,7 +97,6 @@ function listView() {
   content.querySelector('input[name="period"]').value = state.period;
   content.querySelector('[data-month-total]').textContent = currency(total);
   const currentFilter = content.querySelector(`[data-filter="${state.filter}"]`);
-  currentFilter.classList.add('active');
   currentFilter.setAttribute('aria-pressed', 'true');
   showReceiptList(content, visible);
   const send = content.querySelector('[data-action="send"]');
@@ -145,7 +142,6 @@ function classifyView() {
   form.elements.total.value = draft.total;
   form.elements.issued.value = draft.issued.split('-').reverse().join('/');
   const kind = form.querySelector(`[data-kind="${draft.kind}"]`);
-  kind.classList.add('active');
   kind.setAttribute('aria-pressed', 'true');
   if (draft.replaces) {
     form.querySelector('[data-save-receipt]').textContent = 'Enviar corrección';

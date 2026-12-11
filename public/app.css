@@ -178,6 +178,8 @@ html:has(#dialog[open]) :is(.app-watermark, .login-watermark) { visibility: hidd
 .login .login-submit:hover { background: #92d6a8; }
 .login .btn.login-install { background: transparent; border-color: #bacdc2; color: #1c5a46; }
 .login .btn.login-install:hover { background: #edf6ef; }
+.login-input:has(input[type="password"]) .eye-closed,
+.login-input:has(input[type="text"]) .eye-open { display: none; }
 /* El login pasa de una columna a dos, con más espacio para el formulario. */
 @media (min-width: 48rem) {
   .app.login-layout { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); grid-template-rows: 1fr; }
@@ -237,7 +239,7 @@ button.entry:hover { border-color: var(--green-ink); }
 .error { padding: .65rem .8rem; border-radius: .45rem; }
 .tabs { display: flex; gap: .25rem; padding: .22rem; }
 .tab { flex: 1; color: var(--muted); background: transparent; padding: .25rem .5rem; }
-.tab.active { color: white; background: var(--green-ink); }
+.tab[aria-pressed="true"] { color: white; background: var(--green-ink); }
 .field { display: grid; gap: .35rem; color: #343e33; font-size: .88rem; font-weight: 650; }
 input, textarea { width: 100%; min-width: 0; padding: .67rem .75rem; min-height: 2.8rem; background: white; color: #151c17; border: 1px solid #aaa99d; border-radius: .42rem; font-size: 1rem; }
 textarea { min-height: 6rem; resize: vertical; }
@@ -307,6 +309,7 @@ html { scrollbar-gutter: stable; }
 html:has(#dialog[open]) { overflow: hidden; overscroll-behavior: none; }
 dialog { width: min(calc(100% - 2rem), 30rem); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: .75rem; padding: 1.1rem; color: inherit; }
 #dialog-title { overflow-wrap: anywhere; }
+#dialog-content { display: contents; }
 #dialog .review-actions > .btn { flex: 1; }
 .send-list { max-height: min(45dvh, 21rem); overflow-y: auto; overscroll-behavior: contain; }
 dialog::backdrop { background: #11231bc0; }
