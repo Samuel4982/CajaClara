@@ -3,6 +3,7 @@
   color: #191e1a;
   background: #f5f5f1;
   color-scheme: light;
+  /* El verde oscuro mejora el contraste del texto blanco en los botones principales. */
   --green: #079768;
   --green-ink: #007553;
   --line: #d4d2c8;
@@ -83,6 +84,7 @@ small { font-size: .85rem; }
   background: #d8f3e0;
 }
 .login-symbol { width: 76%; height: 76%; }
+/* Este contexto de apilado deja el círculo detrás de la mascota dentro de su propio bloque. */
 .login-art {
   grid-column: 2;
   grid-row: 2;
@@ -176,6 +178,7 @@ html:has(#dialog[open]) :is(.app-watermark, .login-watermark) { visibility: hidd
 .login .login-submit:hover { background: #92d6a8; }
 .login .btn.login-install { background: transparent; border-color: #bacdc2; color: #1c5a46; }
 .login .btn.login-install:hover { background: #edf6ef; }
+/* El login pasa de una columna a dos, con más espacio para el formulario. */
 @media (min-width: 48rem) {
   .app.login-layout { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); grid-template-rows: 1fr; }
   .login-brand {
@@ -250,6 +253,7 @@ textarea { min-height: 6rem; resize: vertical; }
 .demo-receipt .tile { background: #e4eee6; color: var(--green-ink); }
 .demo-receipt:disabled { opacity: .72; cursor: default; }
 .viewfinder video { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+/* La foto de prueba sustituye al video y conserva el marco de encuadre. */
 .demo-capturing > span:not(.frame), .demo-capturing > video { visibility: hidden; }
 .demo-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .demo-flash::after {
@@ -299,6 +303,7 @@ textarea { min-height: 6rem; resize: vertical; }
 .desk-table .btn { min-height: 2.2rem; font-size: .85rem; padding: .35rem .55rem; }
 .notice { position: fixed; z-index: 3; bottom: max(1rem, env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 2rem); left: 50%; transform: translateX(-50%); padding: .75rem 1rem; border-radius: .5rem; background: #1d3028; color: #fff; line-height: 1.35; }
 html { scrollbar-gutter: stable; }
+/* Al abrir un diálogo, el desplazamiento queda dentro del modal para no mover la lista de fondo. */
 html:has(#dialog[open]) { overflow: hidden; overscroll-behavior: none; }
 dialog { width: min(calc(100% - 2rem), 30rem); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: .75rem; padding: 1.1rem; color: inherit; }
 #dialog-title { overflow-wrap: anywhere; }
@@ -310,6 +315,7 @@ dialog::backdrop { background: #11231bc0; }
   .app { margin: 2.2rem auto; min-height: 0; border: 1px solid var(--line); border-radius: .9rem; overflow: hidden; }
   .camera { min-height: 0; }
 }
+/* En pantallas anchas, el panel contable muestra la lista de clientes junto a la tabla. */
 @media (min-width: 58rem) {
   .app.desk { width: min(calc(100% - 4rem), 76rem); min-height: 36rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
   .desk-sidebar { display: grid; align-content: start; gap: .85rem; padding: 1.35rem 1rem; border-right: 1px solid var(--line); }
