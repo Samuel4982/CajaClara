@@ -161,7 +161,7 @@ function captureView() {
         <button class="entry demo-receipt" data-demo-receipt="${escape(preset.number)}" ${used ? 'disabled' : ''}>
           <span class="tile">${icon('receipt')}</span>
           <span class="entry-copy"><strong>${escape(preset.provider)}</strong><small>${escape(preset.product)}</small>
-            ${used ? pill('Usada') : ''}</span>
+            ${used ? pill('Usada') : preset.random ? pill('Boleta aleatoria') : ''}</span>
           <strong class="money">${currency(preset.amount)}</strong>
         </button>
       </li>`;

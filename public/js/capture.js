@@ -77,7 +77,8 @@ export function createCaptureController(app, go, toast) {
       await new Promise((resolve) => setTimeout(resolve, 220));
       if (!viewfinder.isConnected) return;
       openReceiptDraft(photo, captured, {
-        provider: preset.provider, number: preset.number, total: (preset.amount / 100).toFixed(2), demo_preset: preset.number
+        provider: preset.provider, number: preset.number, total: (preset.amount / 100).toFixed(2),
+        demo_preset: preset.random ? undefined : preset.number
       });
     } finally {
       controls.forEach((button) => { button.disabled = false; });

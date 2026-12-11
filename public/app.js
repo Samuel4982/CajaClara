@@ -1,7 +1,7 @@
 import { createCaptureController } from './js/capture.js';
 import { api, loadQueue, local, queueReceipt, refresh, startAccount } from './js/data.js';
 import { currency, escape, groupLabel, icon, periodLabel, proposedCode, receiptName, registrationTime } from './js/format.js';
-import { monthRecords, opensAsApp, release, state } from './js/state.js';
+import { monthRecords, opensAsApp, release, renewRandomDemoReceipts, state } from './js/state.js';
 import { clientEntry, itemPill, reviewButtons, views } from './js/views.js';
 
 
@@ -31,6 +31,7 @@ function go(screen, { keepDraft = false } = {}) {
   if (screen !== 'capture') stopCamera();
   if (screen !== 'classify' && !keepDraft) state.draft = null;
   if (screen === 'dashboard') state.clientOpen = false;
+  if (screen === 'capture') renewRandomDemoReceipts();
   state.screen = screen;
   render();
   window.scrollTo(0, 0);
