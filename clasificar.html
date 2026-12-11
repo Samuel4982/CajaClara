@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Clasificar</title>
+</head>
+<body>
+  <!-- PANTALLA 4 · CLASIFICAR: la app propone los datos y el usuario confirma -->
+  <div class="app">
+    <header class="top">
+      <a class="icon-button" href="captura.html" aria-label="Volver">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </a>
+      <h1>Clasificar</h1>
+    </header>
+
+    <main class="content stack">
+      <div class="file-preview">
+        <img src="imagenes/boleta.svg" alt="Foto del comprobante">
+        <div class="entry-copy"><small>Código del registro</small><strong class="money">CC-4F2A91C07B3D</strong></div>
+      </div>
+
+      <p class="banner">Leímos la foto y propusimos los datos. Revisa y confirma.</p>
+
+      <form class="stack" action="listado.html">
+        <div class="stack">
+          <span class="field">Tipo de comprobante</span>
+          <!-- Pestañas sin JavaScript: dos botones de opción ocultos y sus etiquetas.
+               El CSS pinta de verde la etiqueta cuyo botón está marcado (:checked). -->
+          <input class="tab-radio" type="radio" name="tipo" id="t-compra" checked>
+          <input class="tab-radio" type="radio" name="tipo" id="t-venta">
+          <div class="tabs">
+            <label class="tab" for="t-compra">Compra</label>
+            <label class="tab" for="t-venta">Venta</label>
+          </div>
+        </div>
+
+        <label class="field">Proveedor
+          <input id="proveedor" value="Distrib. Rosita" maxlength="100" required>
+        </label>
+        <label class="field">Número de comprobante <small>Opcional, si figura en el documento</small>
+          <input id="numero" value="F001-00234" maxlength="40" placeholder="F001-00234">
+        </label>
+        <label class="field">Monto total (S/)
+          <input id="monto" value="128.40" inputmode="decimal" placeholder="0.00" required>
+        </label>
+        <label class="field">Fecha de emisión
+          <input class="fixed-date" value="10/12/2026" readonly>
+        </label>
+        <small>Hora de registro automática · 10:42 · Registrado por Rosa Mendoza</small>
+
+        <button class="btn full">Guardar comprobante</button>
+        <a class="btn outline full" href="captura.html">Guardar y tomar otra foto</a>
+      </form>
+    </main>
+  </div>
+  <small class="app-watermark">GRUPO 06</small>
+</body>
+</html>

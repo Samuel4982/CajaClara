@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Observar comprobante</title>
+</head>
+<body>
+  <!-- OBSERVAR (HU-10): la contadora escribe qué falta; la nota es obligatoria -->
+  <div class="app">
+    <header class="top">
+      <a class="icon-button" href="clientes.html" aria-label="Volver">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </a>
+      <h1>Observar</h1>
+    </header>
+
+    <main class="content stack">
+      <section class="box">
+        <small>Bodega Mendoza · Distribuidora Norte</small><br>
+        <strong>F002-01187</strong><br>
+        <strong class="money">S/ 86.90</strong>
+      </section>
+
+      <!-- "required" impide enviar la observación sin escribir la nota -->
+      <form class="stack" action="clientes-revisado.html">
+        <label class="field">¿Qué falta en este comprobante?
+          <textarea id="nota" maxlength="400" required placeholder="Ejemplo: falta el RUC del proveedor."></textarea>
+        </label>
+        <button class="btn full">Enviar observación</button>
+        <a class="btn outline full" href="clientes.html">Cancelar</a>
+      </form>
+    </main>
+  </div>
+  <small class="app-watermark">GRUPO 06</small>
+</body>
+</html>

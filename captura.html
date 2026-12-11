@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Tomar foto</title>
+</head>
+<body>
+  <!-- PANTALLA 3 · CAPTURA: la foto es el punto de partida (HU-01, HU-03) -->
+  <div class="app">
+    <header class="top">
+      <a class="icon-button" href="inicio.html" aria-label="Volver">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </a>
+      <h1>Tomar foto</h1>
+    </header>
+
+    <main class="content camera stack">
+      <div class="viewfinder">
+        <span>Encuadra el comprobante</span>
+        <span class="frame"></span>
+      </div>
+
+      <div class="camera-controls">
+        <a class="link-btn" href="clasificar.html">Galería</a>
+        <a class="shutter" href="clasificar.html" aria-label="Tomar foto">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="3"/></svg>
+        </a>
+        <button class="link-btn" type="button">Flash</button>
+      </div>
+
+      <section class="demo-receipts">
+        <h2>Boletas de prueba</h2>
+        <ul class="list">
+          <li><a class="entry demo-receipt" href="clasificar.html">
+            <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+            <span class="entry-copy"><strong>Abarrotes Central</strong><small>Aceite y fideos</small></span>
+            <strong class="money">S/ 18.50</strong>
+          </a></li>
+          <li><a class="entry demo-receipt" href="clasificar.html">
+            <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+            <span class="entry-copy"><strong>Mercado San Miguel</strong><small>Compra del día</small><span class="pill">Boleta de ejemplo</span></span>
+            <strong class="money">S/ 42.00</strong>
+          </a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <small class="app-watermark oscura">GRUPO 06</small>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="imagenes/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Caja Clara · Mis comprobantes</title>
+</head>
+<body>
+  <!-- PANTALLA 5 · LISTADO DEL MES: cada estado lleva palabra y color -->
+  <div class="app">
+    <header class="top">
+      <a class="icon-button" href="inicio.html" aria-label="Volver">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </a>
+      <h1>Mis comprobantes</h1>
+    </header>
+
+    <main class="content stack">
+      <p class="banner">1 por sincronizar. Se enviará solo cuando vuelva la señal.</p>
+
+      <label class="field">Mes
+        <input type="month" value="2026-12">
+      </label>
+
+      <div class="row spread box"><small>Compras del mes</small><strong class="money">S/ 396.30</strong></div>
+
+      <!-- Pestañas sin JavaScript: tres botones de opción ocultos y sus etiquetas.
+           Según cuál esté marcado (:checked), el CSS oculta las filas que no coinciden. -->
+      <input class="tab-radio" type="radio" name="filtro" id="f-todos" checked>
+      <input class="tab-radio" type="radio" name="filtro" id="f-listos">
+      <input class="tab-radio" type="radio" name="filtro" id="f-faltan">
+      <div class="tabs">
+        <label class="tab" for="f-todos">Todos</label>
+        <label class="tab" for="f-listos">Listos</label>
+        <label class="tab" for="f-faltan">Faltan</label>
+      </div>
+
+      <ul class="list" id="comprobantes">
+        <li data-estado="listo"><div class="entry">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>F001-00234</strong><small>Distrib. Rosita</small><span class="pill">Listo</span></span>
+          <strong class="money">S/ 128.40</strong>
+        </div></li>
+        <li data-estado="listo"><div class="entry">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>B001-000101</strong><small>Abarrotes Central · registró Jimena (apoyo)</small><span class="pill">Listo</span></span>
+          <strong class="money">S/ 18.50</strong>
+        </div></li>
+        <li data-estado="falta"><div class="entry">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>B001-000087</strong><small>Abarrotes La Esquina</small><span class="pill warn">Por sincronizar</span></span>
+          <strong class="money">S/ 25.00</strong>
+        </div></li>
+        <li data-estado="enviado"><div class="entry">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>F002-01187</strong><small>Distribuidora Norte</small><span class="pill good">Enviado</span></span>
+          <strong class="money">S/ 86.90</strong>
+        </div></li>
+        <li data-estado="enviado"><div class="entry">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>B001-000095</strong><small>Abarrotes Central</small><span class="pill good">Enviado</span></span>
+          <strong class="money">S/ 31.20</strong>
+        </div></li>
+        <li data-estado="aprobado"><div class="entry">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>B003-00412</strong><small>Mercado San Miguel</small><span class="pill good">Aprobado</span></span>
+          <strong class="money">S/ 42.00</strong>
+        </div></li>
+        <li data-estado="falta"><a class="entry" href="captura.html">
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6m-6 4h6"/></svg></span>
+          <span class="entry-copy"><strong>F001-00219</strong><small>Comercial Las Palmas</small><span class="pill bad">Observado</span>
+            <small class="nota">Falta: la foto salió cortada y no se ve el total. Toca para corregir.</small></span>
+          <strong class="money">S/ 64.30</strong>
+        </a></li>
+      </ul>
+
+      <a class="btn full" href="enviado.html">Enviar el mes a mi contador</a>
+    </main>
+  </div>
+  <small class="app-watermark">GRUPO 06</small>
+</body>
+</html>
