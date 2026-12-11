@@ -22,8 +22,13 @@ function toast(message) {
 function render() {
   app.classList.toggle('login-layout', state.screen === 'login');
   app.classList.toggle('desk', state.screen === 'dashboard');
-  app.innerHTML = views[state.screen]() +
-    (state.screen === 'login' ? '' : `<small class="app-watermark">${groupLabel}</small>`);
+  app.replaceChildren(views[state.screen]());
+  if (state.screen !== 'login') {
+    const watermark = document.createElement('small');
+    watermark.className = 'app-watermark';
+    watermark.textContent = groupLabel;
+    app.append(watermark);
+  }
   app.removeAttribute('aria-busy');
 }
 

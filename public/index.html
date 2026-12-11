@@ -21,6 +21,196 @@
       <p role="status">Cargando…</p>
     </div>
   </main>
+
+  <template id="login-template">
+    <div class="login-brand">
+      <header class="login-wordmark">
+        <span class="login-mark">
+          <svg class="login-symbol" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#164c38" d="M5 17.5 24 8l19 9.5V34l-19 9.5L5 34Z"/>
+            <path fill="#2a7957" d="M24 27l19-9.5V34l-19 9.5Z"/>
+            <path fill="#9ed0a9" d="M5 17.5 24 8l19 9.5L24 27Z"/>
+            <path fill="#184733" d="m13 17.5 11-5.5 11 5.5L24 23Z"/>
+            <path fill="#f6fff7" d="M18 7a2 2 0 0 1 2-2h9l3 3v11l-8 4-6-3Z"/>
+            <path fill="none" stroke="#2b7255" stroke-width="1.7" stroke-linecap="round" d="M21.5 11h7m-7 4h7"/>
+          </svg>
+        </span>
+        <span>Caja Clara</span>
+      </header>
+      <div class="login-art"><img src="./assets/{{release}}/login-mascot.webp" alt="" decoding="async"></div>
+      <div class="login-caption">
+        <p>Tus comprobantes en orden</p>
+        <small>Registra las compras de tu bodega y envíalas a tu contador.</small>
+      </div>
+    </div>
+    <section class="login" aria-labelledby="login-title">
+      <div class="login-content">
+        <div class="login-intro">
+          <h1 id="login-title">Ingresa a tu cuenta</h1>
+          <p>Usa tu celular y tu código de acceso.</p>
+        </div>
+        <form class="stack" data-form="login">
+          <div class="login-field">
+            <label for="login-phone">Número de celular</label>
+            <div class="login-input"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+              <input id="login-phone" name="phone" type="tel" inputmode="numeric"
+                autocomplete="username" pattern="9[0-9]{2} ?[0-9]{3} ?[0-9]{3}"
+                title="Escribe 9 dígitos empezando con 9." placeholder="Tú Número." required>
+            </div>
+          </div>
+          <div class="login-field">
+            <label for="login-code">Código de acceso</label>
+            <div class="login-input has-toggle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+              <input id="login-code" name="code" type="password" inputmode="numeric"
+                autocomplete="current-password" pattern="[0-9]{10}" maxlength="10" placeholder="Código de 10 dígitos" required>
+              <button type="button" class="login-reveal" data-action="reveal-code" aria-label="Mostrar código de acceso"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+            </div>
+          </div>
+          <button type="button" class="link-btn login-help" data-action="access-help">¿Necesitas tu código?</button>
+          <p class="error" role="alert" hidden></p>
+          <button class="btn full login-submit">Iniciar sesión</button>
+        </form>
+        <button class="btn outline full login-install" data-action="install"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg> Instalar Caja Clara</button>
+      </div>
+      <small class="login-watermark">GRUPO 06</small>
+    </section>
+  </template>
+
+  <template id="home-template">
+    <section class="content stack">
+      <div class="metrics">
+        <div class="box metric"><small>Registrados</small><strong class="money" data-registered></strong></div>
+        <div class="box metric"><small>Pendientes</small><strong class="money alert-number" data-pending></strong></div>
+      </div>
+      <button class="btn capture-btn full" data-go="capture">
+        <span class="plus"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <strong>Registrar comprobante</strong>
+      </button>
+      <div class="section-head"><h2>Últimos registrados</h2><button class="link-btn" data-go="list">Ver todos</button></div>
+      <ul class="list" hidden></ul>
+      <p class="box empty">Todavía no registraste comprobantes este mes.</p>
+      <button class="btn outline full" data-go="list" data-send-only>Enviar a mi contador</button>
+    </section>
+  </template>
+
+  <template id="list-template">
+    <section class="content stack">
+      <label class="field">Mes<input type="month" name="period" min="2000-01" max="2099-12"></label>
+      <div class="row spread box"><small>Compras del mes</small><strong class="money" data-month-total></strong></div>
+      <div class="tabs" aria-label="Filtrar comprobantes">
+        <button class="tab" data-filter="all" aria-pressed="false">Todos</button>
+        <button class="tab" data-filter="ready" aria-pressed="false">Listos</button>
+        <button class="tab" data-filter="missing" aria-pressed="false">Faltan</button>
+      </div>
+      <ul class="list" hidden></ul>
+      <p class="box empty">No hay comprobantes para este filtro.</p>
+      <button class="btn full" data-action="send">Enviar el mes a mi contador</button>
+    </section>
+  </template>
+
+  <template id="capture-template">
+    <section class="content camera stack">
+      <div class="viewfinder"><span>Encuadra el comprobante</span><video autoplay playsinline muted hidden></video><span class="frame"></span></div>
+      <div class="camera-controls">
+        <button class="link-btn" data-action="gallery">Galería</button>
+        <button class="shutter" data-action="photo" aria-label="Tomar foto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="3"/></svg></button>
+        <button class="link-btn" data-action="flash" hidden>Flash</button>
+      </div>
+      <input type="file" accept="image/*" id="gallery" aria-label="Seleccionar foto" hidden>
+      <input type="file" accept="image/*" capture="environment" id="native-camera" aria-label="Tomar foto" hidden>
+      <p class="banner" data-offline-capture hidden>Sin señal. El comprobante se guardará en este dispositivo.</p>
+      <p class="banner" id="camera-feedback" hidden></p>
+      <section class="demo-receipts" aria-labelledby="demo-receipts-title" hidden>
+        <h2 id="demo-receipts-title">Boletas de prueba</h2>
+        <ul class="list"></ul>
+      </section>
+    </section>
+  </template>
+
+  <template id="classify-template">
+    <section class="content stack">
+      <div class="file-preview"><img alt="Foto del comprobante">
+        <div class="entry-copy"><small>Código del registro</small><strong class="money" data-receipt-code></strong></div></div>
+      <p class="banner" id="ocr-feedback" hidden></p>
+      <form class="stack" data-form="receipt">
+        <div class="stack"><span class="field">Tipo de comprobante</span>
+          <div class="tabs" aria-label="Tipo de comprobante">
+            <button type="button" class="tab" data-kind="compra" aria-pressed="false">Compra</button>
+            <button type="button" class="tab" data-kind="venta" aria-pressed="false">Venta</button>
+          </div>
+        </div>
+        <label class="field">Proveedor<input name="provider" maxlength="100" autocomplete="off" required></label>
+        <label class="field">Número de comprobante <small>Opcional, si figura en el documento</small><input name="number" maxlength="40" placeholder="F001-00234"></label>
+        <label class="field">Monto total (S/)<input name="total" inputmode="decimal" placeholder="0.00" required></label>
+        <label class="field">Fecha de emisión<input type="text" name="issued" class="fixed-date" readonly></label>
+        <small>Hora de registro automática · <span data-capture-time></span></small>
+        <p class="error" role="alert" hidden></p>
+        <button class="btn full" data-save-receipt>Guardar comprobante</button>
+        <button class="btn outline full" name="next" value="capture">Guardar y tomar otra foto</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="confirm-template">
+    <section class="content stack confirm">
+      <span class="checkmark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg></span>
+      <h1>Enviado correctamente</h1>
+      <p class="muted" data-batch-summary></p>
+      <div class="box">
+        <small>Recibido en la bandeja de</small><br><strong>Katerstein S.A.C.</strong><br>
+        <small data-batch-date></small>
+      </div>
+      <button class="btn outline full" data-go="home">Volver al inicio</button>
+    </section>
+  </template>
+
+  <template id="clients-template">
+    <div class="content stack">
+      <label class="field">Mes<input type="month" name="period" min="2000-01" max="2099-12"></label>
+      <div class="box total-box">
+        <small data-total-label></small><strong class="money" data-month-total></strong><small data-client-count></small>
+      </div>
+      <label class="field">Buscar cliente<input type="search" id="search-client" placeholder="Nombre del negocio"></label>
+      <ul class="list" id="mobile-clients"></ul>
+    </div>
+  </template>
+
+  <template id="client-template">
+    <div class="content stack">
+      <label class="field">Mes<input type="month" name="period" min="2000-01" max="2099-12"></label>
+      <div class="section-head"><h2>Comprobantes del mes</h2><small data-receipt-count></small></div>
+      <ul class="list" hidden></ul>
+      <p class="box empty">Este cliente todavía no ha enviado comprobantes del mes.</p>
+      <a class="btn" data-export download hidden>Exportar para declarar</a>
+      <p class="banner" data-offline-dashboard hidden>Sin conexión. Conéctate para actualizar el tablero.</p>
+    </div>
+  </template>
+
+  <template id="dashboard-template">
+    <section class="mobile-dashboard"></section>
+    <aside class="desk-sidebar">
+      <h1>Caja Clara</h1><h2>Mis clientes</h2>
+      <ul class="list"></ul>
+      <button class="btn outline" data-action="menu">Opciones</button>
+    </aside>
+    <section class="desk-main stack">
+      <div class="section-head">
+        <div class="stack"><h1 data-client-name>Mis clientes</h1><small data-review-summary></small></div>
+        <a class="btn" data-export download hidden>Exportar para declarar</a>
+        <button class="btn" data-export-disabled disabled>Exportar para declarar</button>
+      </div>
+      <label class="field">Mes<input type="month" name="period" min="2000-01" max="2099-12"></label>
+      <div class="table-wrap" hidden>
+        <table class="desk-table">
+          <thead><tr><th>Comprobante</th><th>Proveedor</th><th>Monto</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="box empty">Este cliente todavía no ha enviado comprobantes del mes.</p>
+      <p class="banner" data-offline-dashboard hidden>Sin conexión. Conéctate para actualizar el tablero.</p>
+    </section>
+  </template>
+
   <div id="notice" class="notice" role="status" hidden></div>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 </body>
