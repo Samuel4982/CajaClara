@@ -48,9 +48,8 @@ small { font-size: .85rem; }
 /* ---------- 3. Pantalla de ingreso (index.html) ---------- */
 .app.login-layout { display: grid; grid-template-rows: auto 1fr; width: 100%; background: #fbfdfb; }
 .login-brand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.75rem, 36%); align-content: center; align-items: center; column-gap: .55rem; row-gap: 1rem; padding: 1.2rem 1.25rem 1.25rem; background: #0d382d; color: #f6fbf6; }
-.login-wordmark { grid-column: 1 / -1; display: flex; align-items: center; justify-self: start; gap: clamp(.65rem, 1.25vw, .9rem); font-size: clamp(1.85rem, 3.3vw, 3.1rem); font-weight: 800; letter-spacing: -.047em; line-height: 1; }
-.login-mark { display: grid; place-items: center; flex: 0 0 auto; width: clamp(2.6rem, 3.9vw, 3.5rem); aspect-ratio: 1; border-radius: .75rem; background: #d8f3e0; }
-.login-symbol { width: 76%; height: 76%; }
+.login-illustration { display: contents; }
+.login-wordmark { grid-column: 1 / -1; display: block; justify-self: center; width: min(100%, 16rem); fill: currentColor; font-size: 78px; font-weight: 800; }
 .login-art { grid-column: 2; grid-row: 2; position: relative; display: grid; place-items: center; isolation: isolate; min-width: 0; }
 .login-art::before { content: ""; position: absolute; z-index: -1; width: 94%; aspect-ratio: 1; border-radius: 50%; background: #174a3c; border: 1px solid #8ab69a33; }
 .login-art img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
@@ -198,8 +197,10 @@ textarea { min-height: 6rem; resize: vertical; }
 /* Desde 768 px: el ingreso pasa de una columna a dos. */
 @media (min-width: 48rem) {
   .app.login-layout { grid-template-columns: 43fr 57fr; grid-template-rows: 1fr; }
-  .login-brand { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(1.4rem, 3vh, 2.8rem); padding: clamp(1.3rem, 3.5vh, 2.5rem) clamp(2rem, 5vw, 5.5rem); }
-  .login-art { grid-area: auto; width: min(100%, 32rem, 57vh); justify-self: center; }
+  .login-brand { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: clamp(1.4rem, 3vh, 2.8rem); padding: clamp(1.3rem, 3.5vh, 2.5rem) clamp(2rem, 5vw, 5.5rem); }
+  .login-illustration { display: grid; place-items: center; align-self: center; }
+  .login-wordmark { grid-area: auto; width: min(100%, 34rem, 68dvh); }
+  .login-art { grid-area: auto; width: min(82%, 29rem, 48dvh); margin-top: -.75rem; }
   .login-art::before { width: 91%; }
   .login-caption { padding-top: 1.2rem; border-top: 1px solid #8ab69a45; }
   .login-caption small { font-size: 1rem; }

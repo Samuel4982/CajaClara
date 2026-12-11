@@ -28,7 +28,6 @@ small { font-size: .85rem; }
 .app { width: min(100%, 31rem); min-height: 100dvh; margin: auto; background: var(--paper); }
 .app[aria-busy="true"] { width: 100%; min-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
 .brand { display: grid; place-items: center; align-content: center; gap: .55rem; min-height: 100dvh; background: #0d382d; color: #f6fbf6; text-align: center; }
-.brand-icon { display: block; width: 4.5rem; height: 4.5rem; margin-bottom: .4rem; border-radius: 1.1rem; background: #d8f3e0; }
 .brand h1 { font-size: 2rem; }
 .brand p { color: #e0fbef; font-weight: 500; }
 .top { display: flex; align-items: center; gap: .75rem; padding: max(1rem, env(safe-area-inset-top)) 1.15rem .95rem; min-height: 4.35rem; color: white; background: var(--green); }
@@ -63,27 +62,16 @@ small { font-size: .85rem; }
   background: #0d382d;
   color: #f6fbf6;
 }
+.login-illustration { display: contents; }
 .login-wordmark {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-self: start;
-  gap: clamp(.65rem, 1.25vw, .9rem);
-  font-size: clamp(1.85rem, 3.3vw, 3.1rem);
+  display: block;
+  justify-self: center;
+  width: min(100%, 16rem);
+  fill: currentColor;
+  font-size: 78px;
   font-weight: 800;
-  letter-spacing: -.047em;
-  line-height: 1;
 }
-.login-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: clamp(2.6rem, 3.9vw, 3.5rem);
-  aspect-ratio: 1;
-  border-radius: .75rem;
-  background: #d8f3e0;
-}
-.login-symbol { width: 76%; height: 76%; }
 /* Este contexto de apilado deja el círculo detrás de la mascota dentro de su propio bloque. */
 .login-art {
   grid-column: 2;
@@ -185,11 +173,13 @@ html:has(#dialog[open]) :is(.app-watermark, .login-watermark) { visibility: hidd
   .app.login-layout { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); grid-template-rows: 1fr; }
   .login-brand {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
     gap: clamp(1.4rem, 3vh, 2.8rem);
     padding: clamp(1.3rem, 3.5vh, 2.5rem) clamp(2rem, 5vw, 5.5rem);
   }
-  .login-art { grid-area: auto; width: min(100%, 32rem, 57vh); justify-self: center; }
+  .login-illustration { display: grid; place-items: center; align-self: center; }
+  .login-wordmark { grid-area: auto; width: min(100%, 34rem, 68dvh); }
+  .login-art { grid-area: auto; width: min(82%, 29rem, 48dvh); margin-top: -.75rem; }
   .login-art::before { width: 91%; }
   .login-caption { padding-top: 1.2rem; border-top: 1px solid #8ab69a45; }
   .login-caption small { font-size: 1rem; }
